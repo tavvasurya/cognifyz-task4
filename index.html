@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 4 - Complex Validation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>User Registration</h2>
+
+    <div id="formSection">
+        <form id="registerForm">
+
+            <input type="text" id="username" placeholder="Username">
+            <span class="error" id="userError"></span>
+
+            <input type="email" id="email" placeholder="Email">
+            <span class="error" id="emailError"></span>
+
+            <input type="password" id="password" placeholder="Password">
+            <div id="strength"></div>
+
+            <input type="password" id="confirmPassword" placeholder="Confirm Password">
+            <span class="error" id="confirmError"></span>
+
+            <button type="submit">Register</button>
+        </form>
+    </div>
+
+    <!-- Dynamic Welcome Section -->
+    <div id="welcomeSection" style="display:none;">
+        <h3 id="welcomeMessage"></h3>
+        <button onclick="goBack()">Back</button>
+    </div>
+
+</div>
+
+<script>
+
+// Password Strength Checker
+document.getElementById("password").addEventListener("input", function() {
+    const password = this.value;
+    const strength = document.getElementById("strength");
+
+    if (password.length < 6) {
+        strength.innerHTML = "Weak Password";
+        strength.style.color = "red";
+    } else if (password.match(/[A-Z]/) && password.match(/[0-9]/)) {
+        strength.innerHTML = "Strong Password";
+        strength.style.color = "green";
+    } else {
+        strength.innerHTML = "Medium Password";
+        strength.style.color = "orange";
+    }
+});
+
+// Form Validation
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let valid = true;
+
+    const username = document.getElementById("username").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const confirm = document.getElementById("confirmPassword").value;
+
+    document.getElementById("userError").innerHTML = "";
+    document.getElementById("emailError").innerHTML = "";
+    document.getElementById("confirmError").innerHTML = "";
+
+    if (username.length < 3) {
+        document.getElementById("userError").innerHTML = "Username must be 3+ characters";
+        valid = false;
+    }
+
+    if (!email.includes("@")) {
+        document.getElementById("emailError").innerHTML = "Invalid Email";
+        valid = false;
+    }
+
+    if (password !== confirm) {
+        document.getElementById("confirmError").innerHTML = "Passwords do not match";
+        valid = false;
+    }
+
+    if (valid) {
+        document.getElementById("formSection").style.display = "none";
+        document.getElementById("welcomeSection").style.display = "block";
+        document.getElementById("welcomeMessage").innerHTML =
+            "Welcome, " + username + " 🎉";
+    }
+});
+
+// Client-side Routing Simulation
+function goBack() {
+    document.getElementById("formSection").style.display = "block";
+    document.getElementById("welcomeSection").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
